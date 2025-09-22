@@ -173,3 +173,18 @@ If the version is out of date, please [create an issue or pull request](https://
 ## Related links ##
 
 * [Conan package for inih](https://github.com/conan-io/conan-center-index/tree/master/recipes/inih) (Conan is a C/C++ package manager)
+
+## RISC-V Support
+
+inih has been tested on RISC-V architectures and works correctly.
+
+### Building for RISC-V
+
+Cross-compile for RISC-V:
+```bash
+# Build the library
+riscv64-linux-gnu-gcc -march=rv64gc -mabi=lp64d -c ini.c -o ini.o
+riscv64-linux-gnu-ar rcs libinih.a ini.o
+
+# Build examples
+riscv64-linux-gnu-gcc -march=rv64gc -mabi=lp64d examples/ini_dump.c ini.c -I. -o ini_dump

@@ -1,0 +1,30 @@
+name: RISC-V Tests
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  test-riscv64:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        arch: [rv64ima, rv64gc]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install RISC-V toolchain and QEMU
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y gcc-riscv64-linux-gnu qemu-user-static
+    
+    - name: Build and test for RISC-V ${{ matrix.arch }}
+      run: |
+        echo "Testing RISC-V ${{ matrix.arch }}"
+        cd tests
+        riscv64-linux-gnu-gcc -march=${{ matrix.arch }} -mabi=lp64 -static \
+          unittest.c ../ini.c -I.. -o unittest_riscv
+        qemu-riscv64-static ./unittest_riscv
